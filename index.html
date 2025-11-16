@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Thakur - Business Analyst</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: var(--primary);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary);
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 100px;
+            color: var(--primary);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-10px);
+        }
+        
+        .skill-category h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-category h3 i {
+            margin-right: 10px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-image {
+            height: 200px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--primary);
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .project-type {
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .project-details {
+            margin-bottom: 15px;
+        }
+        
+        .project-details li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .project-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .tech-tag {
+            background: var(--light);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .impact {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        /* Project Demo Section */
+        .project-demo {
+            background: var(--light);
+            padding: 80px 0;
+        }
+        
+        .demo-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .demo-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .demo-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .demo-tab.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .demo-content {
+            display: none;
+        }
+        
+        .demo-content.active {
+            display: block;
+        }
+        
+        .demo-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .demo-description {
+            margin-bottom: 30px;
+        }
+        
+        /* E-Commerce Demo */
+        .customer-segmentation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .segmentation-controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .control-group input, .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .segmentation-results {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Supply Chain Demo */
+        .supply-chain-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .database-schema {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .schema-table {
+            margin-bottom: 20px;
+        }
+        
+        .schema-table h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .schema-fields {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .schema-field {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schema-field:last-child {
+            border-bottom: none;
+        }
+        
+        .query-results {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* COVID-19 Demo */
+        .covid-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .covid-controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .covid-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: white;
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 4px var(--secondary);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .timeline-company {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        /* Education & Certifications */
+        .education-certs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .education-item, .certification-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .edu-header, .cert-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .edu-degree, .cert-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .edu-date, .cert-date {
+            color: var(--gray);
+        }
+        
+        .edu-institution, .cert-org {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        /* Awards Section */
+        .awards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .award-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .award-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .award-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .award-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .contact-section .section-title h2 {
+            color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .customer-segmentation, .supply-chain-demo, .covid-demo, .contact-container, .education-certs {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-content::after {
+                left: -10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .demo-tabs {
+                flex-direction: column;
+            }
+            
+            .demo-tab {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Aditya<span>Thakur</span></a>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Aditya Thakur</h1>
+            <h2>Business Analyst</h2>
+            <p>Analytical and results-driven Business Analyst with expertise in data analysis, requirements gathering, and process optimization. Translating complex business needs into technical requirements and data-driven solutions.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Get to know my background, skills, and professional journey</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Professional Summary</h3>
+                    <p>Analytical and results-driven Business Analyst with a strong foundation in data analysis, requirements gathering, and process optimization. Proficient in translating complex business needs into technical requirements and data-driven solutions.</p>
+                    <p>Experienced in collaborating with cross-functional teams to drive business growth and operational efficiency. Seeking to apply analytical expertise and business acumen to solve complex business challenges at a forward-thinking organization.</p>
+                    <p>With a background in Computer Science and Engineering, I combine technical knowledge with business understanding to deliver impactful solutions that drive growth and efficiency.</p>
+                    <a href="#contact" class="btn">Contact Me</a>
+                </div>
+                <div class="about-image">
+                    <div class="profile-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical Skills</h2>
+                <p>My expertise across various domains and technologies</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-chart-line"></i> Business Analysis & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Requirements Gathering</span>
+                        <span class="skill-tag">Process Modeling</span>
+                        <span class="skill-tag">Stakeholder Management</span>
+                        <span class="skill-tag">Business Process Improvement</span>
+                        <span class="skill-tag">Use Case Development</span>
+                        <span class="skill-tag">User Stories</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-database"></i> Data Analysis & Visualization</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Python (Pandas, NumPy)</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Excel (Pivot Tables, Power Query)</span>
+                        <span class="skill-tag">Data Modeling</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-industry"></i> Domain Knowledge</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">E-Commerce Analytics</span>
+                        <span class="skill-tag">Supply Chain Logistics</span>
+                        <span class="skill-tag">Customer Segmentation</span>
+                        <span class="skill-tag">KPI Development</span>
+                        <span class="skill-tag">Performance Reporting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Projects</h2>
+                <p>My recent work showcasing analytical and problem-solving skills</p>
+            </div>
+            <div class="projects-container">
+                <div class="project-card">
+                    <div class="project-image" style="background: #e8f4fc;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">E-Commerce Customer Analytics & Segmentation</h3>
+                            <span class="project-type">Personal Project</span>
+                        </div>
+                        <ul class="project-details">
+                            <li>Analyzed customer behavior data to identify key purchasing trends</li>
+                            <li>Developed customer segmentation model using RFM analysis</li>
+                            <li>Implemented K-Means clustering for customer grouping</li>
+                            <li>Translated findings into actionable business recommendations</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python (Pandas, Scikit-learn)</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Tableau</span>
+                        </div>
+                        <div class="impact">
+                            <strong>Impact:</strong> Created interactive Tableau dashboard that reduced marketing campaign planning time by 30%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image" style="background: #fff2e8;">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">SQL Database Design for Supply Chain Logistics</h3>
+                            <span class="project-type">Academic Project</span>
+                        </div>
+                        <ul class="project-details">
+                            <li>Designed and normalized relational database schema</li>
+                            <li>Developed complex SQL queries for business reports</li>
+                            <li>Automated weekly performance reporting process</li>
+                            <li>Tracked inventory, shipments, and supplier performance</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Excel</span>
+                        </div>
+                        <div class="impact">
+                            <strong>Impact:</strong> Identified supplier with 15% higher defect rate, leading to contract renegotiation
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image" style="background: #e8f7f0;">
+                        <i class="fas fa-virus"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">COVID-19 Data Exploration & Global Impact Dashboard</h3>
+                            <span class="project-type">Personal Project</span>
+                        </div>
+                        <ul class="project-details">
+                            <li>Acquired and transformed global pandemic data from multiple sources</li>
+                            <li>Performed exploratory analysis to identify trends</li>
+                            <li>Developed interactive dashboard for stakeholders</li>
+                            <li>Visualized infection rates and vaccination progress</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Python (Pandas)</span>
+                        </div>
+                        <div class="impact">
+                            <strong>Impact:</strong> Dashboard provided clear insights and was featured on university blog with 2,000+ views
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Demos Section -->
+    <section class="section project-demo">
+        <div class="container">
+            <div class="section-title">
+                <h2>Project Demos</h2>
+                <p>Interactive demonstrations of my analytical projects</p>
+            </div>
+            <div class="demo-container">
+                <div class="demo-tabs">
+                    <div class="demo-tab active" data-tab="ecommerce">E-Commerce Analytics</div>
+                    <div class="demo-tab" data-tab="supplychain">Supply Chain Database</div>
+                    <div class="demo-tab" data-tab="covid">COVID-19 Dashboard</div>
+                </div>
+                
+                <!-- E-Commerce Demo -->
+                <div class="demo-content active" id="ecommerce-demo">
+                    <h3 class="demo-title">E-Commerce Customer Segmentation</h3>
+                    <p class="demo-description">This interactive demo shows how customer segmentation works using RFM (Recency, Frequency, Monetary) analysis and K-Means clustering. Adjust the parameters to see how different customer segments are formed.</p>
+                    
+                    <div class="customer-segmentation">
+                        <div class="segmentation-controls">
+                            <div class="control-group">
+                                <label for="recency-weight">Recency Weight</label>
+                                <input type="range" id="recency-weight" min="0" max="10" value="4">
+                                <span id="recency-value">4</span>
+                            </div>
+                            <div class="control-group">
+                                <label for="frequency-weight">Frequency Weight</label>
+                                <input type="range" id="frequency-weight" min="0" max="10" value="3">
+                                <span id="frequency-value">3</span>
+                            </div>
+                            <div class="control-group">
+                                <label for="monetary-weight">Monetary Weight</label>
+                                <input type="range" id="monetary-weight" min="0" max="10" value="3">
+                                <span id="monetary-value">3</span>
+                            </div>
+                            <div class="control-group">
+                                <label for="cluster-count">Number of Clusters</label>
+                                <select id="cluster-count">
+                                    <option value="3">3 Clusters</option>
+                                    <option value="4" selected>4 Clusters</option>
+                                    <option value="5">5 Clusters</option>
+                                </select>
+                            </div>
+                            <button class="btn" id="update-segmentation">Update Segmentation</button>
+                        </div>
+                        
+                        <div class="segmentation-results">
+                            <div class="chart-container">
+                                <h4>Customer Segments</h4>
+                                <canvas id="segmentation-chart" height="250"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h4>Segment Characteristics</h4>
+                                <canvas id="segment-characteristics" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Supply Chain Demo -->
+                <div class="demo-content" id="supplychain-demo">
+                    <h3 class="demo-title">Supply Chain Database Design</h3>
+                    <p class="demo-description">This demo showcases the database schema designed for supply chain logistics and allows you to run sample queries to analyze supplier performance and inventory metrics.</p>
+                    
+                    <div class="supply-chain-demo">
+                        <div class="database-schema">
+                            <h4>Database Schema</h4>
+                            <div class="schema-table">
+                                <h5>Suppliers Table</h5>
+                                <div class="schema-fields">
+                                    <div class="schema-field">supplier_id (PK)</div>
+                                    <div class="schema-field">supplier_name</div>
+                                    <div class="schema-field">contact_person</div>
+                                    <div class="schema-field">defect_rate</div>
+                                </div>
+                            </div>
+                            <div class="schema-table">
+                                <h5>Inventory Table</h5>
+                                <div class="schema-fields">
+                                    <div class="schema-field">product_id (PK)</div>
+                                    <div class="schema-field">product_name</div>
+                                    <div class="schema-field">supplier_id (FK)</div>
+                                    <div class="schema-field">stock_quantity</div>
+                                </div>
+                            </div>
+                            <div class="schema-table">
+                                <h5>Shipments Table</h5>
+                                <div class="schema-fields">
+                                    <div class="schema-field">shipment_id (PK)</div>
+                                    <div class="schema-field">product_id (FK)</div>
+                                    <div class="schema-field">shipment_date</div>
+                                    <div class="schema-field">quantity</div>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label for="query-select">Sample Query</label>
+                                <select id="query-select">
+                                    <option value="supplier-performance">Supplier Performance Analysis</option>
+                                    <option value="inventory-turnover">Inventory Turnover Rate</option>
+                                    <option value="defect-analysis">Defect Rate Analysis</option>
+                                </select>
+                            </div>
+                            <button class="btn" id="run-query">Run Query</button>
+                        </div>
+                        
+                        <div class="query-results">
+                            <h4>Query Results</h4>
+                            <div id="query-output">
+                                <p>Select a query and click "Run Query" to see results</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="supply-chain-chart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- COVID-19 Demo -->
+                <div class="demo-content" id="covid-demo">
+                    <h3 class="demo-title">COVID-19 Data Dashboard</h3>
+                    <p class="demo-description">This interactive dashboard shows COVID-19 data trends across different regions. Select a country and time period to explore infection rates, vaccination progress, and recovery statistics.</p>
+                    
+                    <div class="covid-demo">
+                        <div class="covid-controls">
+                            <div class="control-group">
+                                <label for="country-select">Select Country</label>
+                                <select id="country-select">
+                                    <option value="usa">United States</option>
+                                    <option value="india">India</option>
+                                    <option value="brazil">Brazil</option>
+                                    <option value="uk">United Kingdom</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="time-period">Time Period</label>
+                                <select id="time-period">
+                                    <option value="3m">Last 3 Months</option>
+                                    <option value="6m">Last 6 Months</option>
+                                    <option value="1y">Last Year</option>
+                                </select>
+                            </div>
+                            <button class="btn" id="update-covid">Update Dashboard</button>
+                            
+                            <div class="covid-stats">
+                                <div class="stat-card">
+                                    <div class="stat-label">Total Cases</div>
+                                    <div class="stat-value" id="total-cases">5.2M</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Vaccination Rate</div>
+                                    <div class="stat-value" id="vaccination-rate">68%</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Recovery Rate</div>
+                                    <div class="stat-value" id="recovery-rate">94%</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Fatality Rate</div>
+                                    <div class="stat-value" id="fatality-rate">1.2%</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h4>COVID-19 Trends</h4>
+                            <canvas id="covid-trends-chart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Work Experience</h2>
+                <p>My professional journey and career progression</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">May 2024 – July 2024</div>
+                        <h3 class="timeline-title">Data Analytics Intern</h3>
+                        <div class="timeline-company">TechSolutions Inc., Bengaluru</div>
+                        <ul>
+                            <li>Collaborated with sales team to analyze customer churn data and identify key drivers</li>
+                            <li>Developed automated data processing scripts to streamline reporting workflows</li>
+                            <li>Created KPI dashboards for senior management to track sales performance and regional growth</li>
+                            <li>Presented findings to cross-functional teams, contributing to new retention strategy</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Jan 2024 – Mar 2024</div>
+                        <h3 class="timeline-title">Summer Analyst Intern</h3>
+                        <div class="timeline-company">DataDiggers, Gwalior</div>
+                        <ul>
+                            <li>Assisted in building ETL pipelines to consolidate data from multiple sources</li>
+                            <li>Developed SQL queries for ad-hoc analysis requests from marketing department</li>
+                            <li>Gained experience in data validation and quality assurance processes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Education & Certifications</h2>
+                <p>My academic background and professional certifications</p>
+            </div>
+            <div class="education-certs">
+                <div class="education-column">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Education</h3>
+                    <div class="education-item">
+                        <div class="edu-header">
+                            <h3 class="edu-degree">Bachelor of Technology in Computer Science and Engineering</h3>
+                            <span class="edu-date">2023 – 2027</span>
+                        </div>
+                        <div class="edu-institution">Madhav Institute of Technology and Science (MITS), Gwalior</div>
+                        <p><strong>CGPA:</strong> 8.8/10 (Expected)</p>
+                        <p><strong>Relevant Coursework:</strong> Database Management Systems, Statistics & Probability, Data Structures & Algorithms, Machine Learning</p>
+                        <p><strong>Activities:</strong> Core Member of Data Science Club; Organized college-wide data visualization workshop</p>
+                    </div>
+                </div>
+                
+                <div class="certifications-column">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Certifications</h3>
+                    <div class="certification-item">
+                        <div class="cert-header">
+                            <h3 class="cert-name">Google Data Analytics Professional Certificate</h3>
+                            <span class="cert-date">2024</span>
+                        </div>
+                        <div class="cert-org">Coursera</div>
+                    </div>
+                    
+                    <div class="certification-item">
+                        <div class="cert-header">
+                            <h3 class="cert-name">IBM Data Science Professional Certificate</h3>
+                            <span class="cert-date">2023</span>
+                        </div>
+                        <div class="cert-org">Coursera</div>
+                    </div>
+                    
+                    <div class="certification-item">
+                        <div class="cert-header">
+                            <h3 class="cert-name">Tableau Desktop Specialist</h3>
+                            <span class="cert-date">2024</span>
+                        </div>
+                        <div class="cert-org">Validation ID: CAZ89545497</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Awards & Achievements</h2>
+                <p>Recognition for my work and accomplishments</p>
+            </div>
+            <div class="awards-container">
+                <div class="award-card">
+                    <div class="award-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="award-title">1st Place</h3>
+                    <p>MITS Intra-College Data Analysis Hackathon (2024)</p>
+                    <p>Led team to build predictive model for stock price trends</p>
+                </div>
+                
+                <div class="award-card">
+                    <div class="award-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="award-title">Finalist</h3>
+                    <p>Smart India Hackathon (SIH) 2023</p>
+                    <p>Worked on optimizing public transport routes using data analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p>Get in touch to discuss opportunities or collaborations</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 9301090351</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>adityazofficials@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Gwalior, Madhya Pradesh, India</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Aditya Thakur</h3>
+                    <p>Business Analyst</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Aditya Thakur. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Project Demo Tabs
+        const demoTabs = document.querySelectorAll('.demo-tab');
+        const demoContents = document.querySelectorAll('.demo-content');
+        
+        demoTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                demoTabs.forEach(t => t.classList.remove('active'));
+                demoContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-demo`).classList.add('active');
+                
+                // Initialize charts for the active tab
+                if(tabId === 'ecommerce') {
+                    initEcommerceCharts();
+                } else if(tabId === 'supplychain') {
+                    initSupplyChainCharts();
+                } else if(tabId === 'covid') {
+                    initCovidCharts();
+                }
+            });
+        });
+
+        // E-Commerce Demo Functionality
+        const recencySlider = document.getElementById('recency-weight');
+        const frequencySlider = document.getElementById('frequency-weight');
+        const monetarySlider = document.getElementById('monetary-weight');
+        const recencyValue = document.getElementById('recency-value');
+        const frequencyValue = document.getElementById('frequency-value');
+        const monetaryValue = document.getElementById('monetary-value');
+        
+        recencySlider.addEventListener('input', () => {
+            recencyValue.textContent = recencySlider.value;
+        });
+        
+        frequencySlider.addEventListener('input', () => {
+            frequencyValue.textContent = frequencySlider.value;
+        });
+        
+        monetarySlider.addEventListener('input', () => {
+            monetaryValue.textContent = monetarySlider.value;
+        });
+        
+        let segmentationChart, characteristicsChart;
+        
+        function initEcommerceCharts() {
+            const segmentationCtx = document.getElementById('segmentation-chart').getContext('2d');
+            const characteristicsCtx = document.getElementById('segment-characteristics').getContext('2d');
+            
+            // Destroy existing charts if they exist
+            if(segmentationChart) segmentationChart.destroy();
+            if(characteristicsChart) characteristicsChart.destroy();
+            
+            // Sample data for segmentation chart
+            segmentationChart = new Chart(segmentationCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Champions', 'Loyal Customers', 'At Risk', 'New Customers'],
+                    datasets: [{
+                        data: [25, 35, 20, 20],
+                        backgroundColor: [
+                            '#2ecc71',
+                            '#3498db',
+                            '#e74c3c',
+                            '#f39c12'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // Sample data for characteristics chart
+            characteristicsChart = new Chart(characteristicsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Champions', 'Loyal Customers', 'At Risk', 'New Customers'],
+                    datasets: [
+                        {
+                            label: 'Recency (days)',
+                            data: [5, 15, 60, 2],
+                            backgroundColor: '#3498db'
+                        },
+                        {
+                            label: 'Frequency',
+                            data: [15, 8, 3, 1],
+                            backgroundColor: '#2ecc71'
+                        },
+                        {
+                            label: 'Monetary ($)',
+                            data: [450, 280, 120, 75],
+                            backgroundColor: '#f39c12'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: {
+                            stacked: false,
+                        },
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        document.getElementById('update-segmentation').addEventListener('click', function() {
+            // In a real application, this would recalculate segments based on weights
+            alert('Segmentation updated with new parameters!');
+        });
+
+        // Supply Chain Demo Functionality
+        let supplyChainChart;
+        
+        function initSupplyChainCharts() {
+            const supplyChainCtx = document.getElementById('supply-chain-chart').getContext('2d');
+            
+            if(supplyChainChart) supplyChainChart.destroy();
+            
+            supplyChainChart = new Chart(supplyChainCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Supplier A', 'Supplier B', 'Supplier C', 'Supplier D'],
+                    datasets: [{
+                        label: 'Defect Rate (%)',
+                        data: [2.1, 15.3, 5.7, 8.2],
+                        backgroundColor: '#e74c3c',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Defect Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        document.getElementById('run-query').addEventListener('click', function() {
+            const queryType = document.getElementById('query-select').value;
+            const output = document.getElementById('query-output');
+            
+            let results = '';
+            
+            if(queryType === 'supplier-performance') {
+                results = `
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8f9fa;">
+                                <th style="padding:10px; text-align:left;">Supplier</th>
+                                <th style="padding:10px; text-align:left;">Total Orders</th>
+                                <th style="padding:10px; text-align:left;">Defect Rate</th>
+                                <th style="padding:10px; text-align:left;">On-Time Delivery</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">Supplier A</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">245</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">2.1%</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">98%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">Supplier B</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">187</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">15.3%</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">82%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">Supplier C</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">312</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">5.7%</td>
+                                <td style="padding:10px; border-bottom:1px solid #eee;">95%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            } else if(queryType === 'inventory-turnover') {
+                results = `
+                    <p>Inventory turnover analysis shows that Product X has the highest turnover rate at 8.2, while Product Y has the lowest at 1.3.</p>
+                    <p>Average inventory turnover across all products: 4.7</p>
+                `;
+            } else if(queryType === 'defect-analysis') {
+                results = `
+                    <p>Defect analysis reveals that Supplier B has a significantly higher defect rate (15.3%) compared to the industry average of 5%.</p>
+                    <p>This finding led to contract renegotiation, resulting in a 20% cost reduction for future orders.</p>
+                `;
+            }
+            
+            output.innerHTML = results;
+        });
+
+        // COVID-19 Demo Functionality
+        let covidChart;
+        
+        function initCovidCharts() {
+            const covidCtx = document.getElementById('covid-trends-chart').getContext('2d');
+            
+            if(covidChart) covidChart.destroy();
+            
+            covidChart = new Chart(covidCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [
+                        {
+                            label: 'New Cases',
+                            data: [12000, 15000, 18000, 22000, 19000, 14000],
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Vaccinations',
+                            data: [5000, 12000, 25000, 40000, 55000, 65000],
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        document.getElementById('update-covid').addEventListener('click', function() {
+            const country = document.getElementById('country-select').value;
+            const period = document.getElementById('time-period').value;
+            
+            // Update stats based on selection
+            const stats = {
+                usa: { cases: '85.2M', vaccination: '68%', recovery: '94%', fatality: '1.2%' },
+                india: { cases: '44.7M', vaccination: '72%', recovery: '98%', fatality: '1.2%' },
+                brazil: { cases: '34.7M', vaccination: '82%', recovery: '96%', fatality: '1.8%' },
+                uk: { cases: '24.3M', vaccination: '75%', recovery: '95%', fatality: '0.8%' }
+            };
+            
+            document.getElementById('total-cases').textContent = stats[country].cases;
+            document.getElementById('vaccination-rate').textContent = stats[country].vaccination;
+            document.getElementById('recovery-rate').textContent = stats[country].recovery;
+            document.getElementById('fatality-rate').textContent = stats[country].fatality;
+            
+            alert(`COVID-19 dashboard updated for ${document.getElementById('country-select').options[document.getElementById('country-select').selectedIndex].text} (${period} data)`);
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Initialize charts when page loads
+        window.addEventListener('load', function() {
+            initEcommerceCharts();
+        });
+    </script>
+</body>
+</html>
